@@ -1,1 +1,233 @@
-index.html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vita Infusions & Marinades</title>
+  
+  <!-- Configuration PWA pour Google Play Store -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="apple-touch-icon" href="/icon.png">
+
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --primary-dark: #1b5e20;
+      --accent: #f9a825;
+      --bg: #f6f8f6;
+      --text: #222222;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      text-align: center;
+      padding: 28px 16px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    header img {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      background: white;
+      padding: 4px;
+      object-fit: cover;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin: 20px 0 12px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .badge {
+      background: #e8f5e9;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 14px;
+    }
+
+    .btn-order {
+      display: inline-block;
+      text-align: center;
+      background-color: var(--primary);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+
+    .btn-order:hover {
+      background-color: var(--primary-dark);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="/icon.png" alt="Logo Vita Infusions & Marinades" onerror="this.style.display='none'">
+    <h1>Vita Infusions & Marinades</h1>
+    <p>Saveurs naturelles, bien-être & authenticité</p>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Nos Infusions Naturelles</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Infusion Détox & Vitalité</span>
+            <span class="badge">100% Naturel</span>
+          </div>
+          <p>Mélange artisanal de plantes naturelles pour purifier l'organisme et booster votre énergie au quotidien.</p>
+        </div>
+        <a class="btn-order" href="https://wa.me." target="_blank">Commander sur WhatsApp</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Infusion Détente & Sommeil</span>
+            <span class="badge">Bien-être</span>
+          </div>
+          <p>Formule apaisante idéale en fin de journée pour favoriser la relaxation et un sommeil réparateur.</p>
+        </div>
+        <a class="btn-order" href="https://wa.me." target="_blank">Commander sur WhatsApp</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">Nos Marinades Gourmandes</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Marinade Épicée Maison</span>
+            <span class="badge">Cuisine & Grillades</span>
+          </div>
+          <p>Un assaisonnement riche en herbes et épices sélectionnées pour sublimer vos viandes, poissons et volailles.</p>
+        </div>
+        <a class="btn-order" href="https://wa.me." target="_blank">Commander sur WhatsApp</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Marinade Douce aux Herbes</span>
+            <span class="badge">Sans additifs</span>
+          </div>
+          <p>Parfaite pour attendrir et parfumer délicatement toutes vos préparations culinaires en famille.</p>
+        </div>
+        <a class="btn-order" href="https://wa.me." target="_blank">Commander sur WhatsApp</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Vita Infusions & Marinades — Tous droits réservés</p>
+    <p style="margin-top: 6px;"><a href="/privacy.html">Politique de confidentialité</a></p>
+  </footer>
+
+  <!-- Enregistrement du Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js');
+      });
+    }
+  </script>
+
+</body>
+</html>
+
