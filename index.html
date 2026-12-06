@@ -4,20 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vita Infusions & Marinades</title>
-  
+
   <!-- Configuration PWA pour Google Play Store -->
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#2e7d32">
+  <meta name="theme-color" content="#1e6b34">
   <link rel="apple-touch-icon" href="/icon.png">
 
   <style>
     :root {
-      --primary: #2e7d32;
-      --primary-dark: #1b5e20;
-      --accent: #f9a825;
-      --bg: #f6f8f6;
-      --text: #222222;
-      --card-bg: #ffffff;
+      --green-dark: #1b6530;
+      --green-btn: #1e6b34;
+      --green-light: #81e0a3;
+      --orange-tab: #e69d24;
+      --bg-cream: #f4f3e6;
+      --price-red: #b83227;
+      --text-dark: #1f2937;
+      --text-muted: #6b7280;
     }
 
     * {
@@ -28,206 +30,371 @@
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 40px;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      padding-bottom: 95px;
     }
 
+    /* En-tête */
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background-color: var(--green-dark);
       color: white;
       text-align: center;
-      padding: 28px 16px;
+      padding: 22px 16px 26px;
       border-bottom-left-radius: 24px;
       border-bottom-right-radius: 24px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
-    header img {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      margin-bottom: 10px;
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: white;
-      padding: 4px;
-      object-fit: cover;
+      color: var(--green-dark);
+      padding: 6px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .logo-pill img {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
     }
 
     header h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
+      font-size: 1.45rem;
+      font-weight: 800;
       margin-bottom: 4px;
     }
 
     header p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       opacity: 0.92;
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 20px 16px;
+    /* Onglets */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 600px;
+      margin: 18px auto 16px;
+      padding: 0 16px;
     }
 
-    .section-title {
-      font-size: 1.2rem;
-      color: var(--primary-dark);
-      margin: 20px 0 12px;
-      padding-left: 10px;
-      border-left: 4px solid var(--accent);
+    .tab-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: white;
+      color: var(--text-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background-color: var(--orange-tab);
+      color: white;
+    }
+
+    /* Grille de produits */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 16px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
     .card {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      background: white;
+      border-radius: 18px;
+      padding: 18px 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .card-header {
+    .product-icon {
+      font-size: 3.4rem;
+      height: 90px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      justify-content: center;
+      margin-bottom: 10px;
     }
 
-    .card-title {
-      font-size: 1.08rem;
+    .card h3 {
+      font-size: 1.05rem;
       font-weight: 700;
-      color: var(--primary-dark);
+      color: var(--text-dark);
+      margin-bottom: 4px;
+      line-height: 1.25;
     }
 
-    .badge {
-      background: #e8f5e9;
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 20px;
+    .card .subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
-    .card p {
-      font-size: 0.9rem;
-      color: #555;
-      margin-bottom: 14px;
+    .card .price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--price-red);
+      margin-bottom: 12px;
     }
 
-    .btn-order {
-      display: inline-block;
-      text-align: center;
-      background-color: var(--primary);
+    /* Contrôles quantité */
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--green-btn);
       color: white;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 10px 16px;
-      border-radius: 10px;
-      transition: background 0.2s;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .btn-order:hover {
-      background-color: var(--primary-dark);
+    .qty-btn:active {
+      transform: scale(0.94);
     }
 
-    footer {
+    .qty-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      min-width: 18px;
+    }
+
+    /* Mentions & Pied de page */
+    .info-footer {
       text-align: center;
-      margin-top: 36px;
-      font-size: 0.85rem;
-      color: #666;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 22px;
+      padding: 0 12px;
+      line-height: 1.45;
     }
 
-    footer a {
-      color: var(--primary);
+    .info-footer a {
+      color: #4b5563;
+      text-decoration: underline;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    /* Barre fixe du panier en bas */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 10px 14px;
+      box-shadow: 0 -3px 12px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 100;
+    }
+
+    .cart-summary {
+      flex: 1;
+      min-width: 90px;
+    }
+
+    .cart-summary .cart-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cart-summary .cart-total {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-call, .btn-whatsapp {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
       text-decoration: none;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-call {
+      background-color: var(--green-btn);
+      color: white;
+    }
+
+    .btn-whatsapp {
+      background-color: var(--green-light);
+      color: #064e3b;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <img src="/icon.png" alt="Logo Vita Infusions & Marinades" onerror="this.style.display='none'">
+    <div class="logo-pill">
+      <img src="/icon.png" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+      <span style="display:none;">🌿 VITA</span>
+    </div>
     <h1>Vita Infusions & Marinades</h1>
-    <p>Saveurs naturelles, bien-être & authenticité</p>
+    <p>Vertueuse & Magique • 100% produit naturel</p>
   </header>
 
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-infusions" onclick="switchTab('infusions')">
+      ☕ Infusions
+    </button>
+    <button class="tab-btn" id="tab-marinades" onclick="switchTab('marinades')">
+      🍗 Marinades
+    </button>
+  </div>
+
   <main class="container">
-    <h2 class="section-title">Nos Infusions Naturelles</h2>
-    <div class="grid">
+    <!-- Section Infusions -->
+    <div class="grid" id="grid-infusions">
       <div class="card">
         <div>
-          <div class="card-header">
-            <span class="card-title">Infusion Détox & Vitalité</span>
-            <span class="badge">100% Naturel</span>
-          </div>
-          <p>Mélange artisanal de plantes naturelles pour purifier l'organisme et booster votre énergie au quotidien.</p>
+          <div class="product-icon">🫚</div>
+          <h3>Infusion Gingembre</h3>
+          <p class="subtitle">Paquet de 10 infusettes</p>
+          <p class="price">1 500 FCFA</p>
         </div>
-        <a class="btn-order" href="https://wa.me." target="_blank">Commander sur WhatsApp</a>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="updateQty('gingembre', -1)">−</button>
+          <span class="qty-value" id="qty-gingembre">0</span>
+          <button class="qty-btn" onclick="updateQty('gingembre', 1)">+</button>
+        </div>
       </div>
 
       <div class="card">
         <div>
-          <div class="card-header">
-            <span class="card-title">Infusion Détente & Sommeil</span>
-            <span class="badge">Bien-être</span>
-          </div>
-          <p>Formule apaisante idéale en fin de journée pour favoriser la relaxation et un sommeil réparateur.</p>
+          <div class="product-icon">🌺</div>
+          <h3>Infusion Bissap</h3>
+          <p class="subtitle">Paquet de 10 infusettes</p>
+          <p class="price">1 500 FCFA</p>
         </div>
-        <a class="btn-order" href="https://wa.me." target="_blank">Commander sur WhatsApp</a>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="updateQty('bissap', -1)">−</button>
+          <span class="qty-value" id="qty-bissap">0</span>
+          <button class="qty-btn" onclick="updateQty('bissap', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="product-icon">🍃</div>
+          <h3>Infusion Kinkeliba</h3>
+          <p class="subtitle">Paquet de 10 infusettes</p>
+          <p class="price">1 500 FCFA</p>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="updateQty('kinkeliba', -1)">−</button>
+          <span class="qty-value" id="qty-kinkeliba">0</span>
+          <button class="qty-btn" onclick="updateQty('kinkeliba', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="product-icon">🫘</div>
+          <h3>Infusion Tamarin</h3>
+          <p class="subtitle">Paquet de 10 infusettes</p>
+          <p class="price">1 500 FCFA</p>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="updateQty('tamarin', -1)">−</button>
+          <span class="qty-value" id="qty-tamarin">0</span>
+          <button class="qty-btn" onclick="updateQty('tamarin', 1)">+</button>
+        </div>
       </div>
     </div>
 
-    <h2 class="section-title">Nos Marinades Gourmandes</h2>
-    <div class="grid">
+    <!-- Section Marinades -->
+    <div class="grid hidden" id="grid-marinades">
       <div class="card">
         <div>
-          <div class="card-header">
-            <span class="card-title">Marinade Épicée Maison</span>
-            <span class="badge">Cuisine & Grillades</span>
-          </div>
-          <p>Un assaisonnement riche en herbes et épices sélectionnées pour sublimer vos viandes, poissons et volailles.</p>
+          <div class="product-icon">🌿</div>
+          <h3>Marinade verte fraîche</h3>
+          <p class="subtitle">Pot de 500 ml</p>
+          <p class="price">3 000 FCFA</p>
         </div>
-        <a class="btn-order" href="https://wa.me." target="_blank">Commander sur WhatsApp</a>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="updateQty('marinade_verte', -1)">−</button>
+          <span class="qty-value" id="qty-marinade_verte">0</span>
+          <button class="qty-btn" onclick="updateQty('marinade_verte', 1)">+</button>
+        </div>
       </div>
 
       <div class="card">
         <div>
-          <div class="card-header">
-            <span class="card-title">Marinade Douce aux Herbes</span>
-            <span class="badge">Sans additifs</span>
-          </div>
-          <p>Parfaite pour attendrir et parfumer délicatement toutes vos préparations culinaires en famille.</p>
+          <div class="product-icon">🌶️</div>
+          <h3>Mélange d'épices sec</h3>
+          <p class="subtitle">Pot de 500 ml</p>
+          <p class="price">2 500 FCFA</p>
         </div>
-        <a class="btn-order" href="https://wa.me." target="_blank">Commander sur WhatsApp</a>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="updateQty('epices_sec', -1)">−</button>
+          <span class="qty-value" id="qty-epices_sec">0</span>
+          <button class="qty-btn" onclick="updateQty('epices_sec', 1)">+</button>
+        </div>
       </div>
+    </div>
+
+    <div class="info-footer">
+      <p>Livraison possible à Ouagadougou, renseignez-vous au moment de la commande.</p>
+      <a href="/privacy.html">Politique de confidentialité</a>
     </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Vita Infusions & Marinades — Tous droits réservés</p>
-    <p style="margin-top: 6px;"><a href="/privacy.html">Politique de confidentialité</a></p>
-  </footer>
-
-  <!-- Enregistrement du Service Worker -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js');
-      });
-    }
-  </script>
-
-</body>
-</html>
-
+  <!-- Barre du panier fixe -->
+  <div class="bottom-bar">
+    <div class="cart-summary">
+      
