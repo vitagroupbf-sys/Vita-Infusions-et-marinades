@@ -4,11 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vita Infusions & Marinades</title>
+  <meta name="description" content="Infusions et marinades 100% naturelles à Ouagadougou. Commandez facilement sur WhatsApp.">
 
-  <!-- Configuration PWA pour Google Play Store -->
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#1e6b34">
+  <meta name="theme-color" content="#1b6530">
+  <link rel="icon" type="image/png" href="/images/logo.png">
   <link rel="apple-touch-icon" href="/icon.png">
+  <meta property="og:title" content="Vita Infusions & Marinades">
+  <meta property="og:description" content="Vertueuse & Magique • 100% produit naturel">
+  <meta property="og:image" content="/icon.png">
 
   <style>
     :root {
@@ -45,30 +49,23 @@
       border-bottom-right-radius: 24px;
     }
 
-    .logo-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .logo {
+      display: block;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
       background: white;
-      color: var(--green-dark);
-      padding: 6px 22px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 1rem;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    }
-
-    .logo-pill img {
-      height: 32px;
-      width: auto;
+      padding: 4px;
       object-fit: contain;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
     }
 
     header h1 {
       font-size: 1.45rem;
       font-weight: 800;
       margin-bottom: 4px;
+      text-wrap: balance;
     }
 
     header p {
@@ -93,10 +90,6 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
       background: white;
       color: var(--text-dark);
       box-shadow: 0 2px 6px rgba(0,0,0,0.06);
@@ -128,7 +121,7 @@
     .card {
       background: white;
       border-radius: 18px;
-      padding: 18px 12px;
+      padding: 10px 10px 16px;
       text-align: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
       display: flex;
@@ -136,13 +129,30 @@
       justify-content: space-between;
     }
 
-    .product-icon {
-      font-size: 3.4rem;
-      height: 90px;
+    .product-visual {
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      border-radius: 12px;
+      background-color: white;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .product-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .product-visual img.fallback {
+      width: 45%;
+      height: auto;
+      object-fit: contain;
+      opacity: 0.35;
     }
 
     .card h3 {
@@ -156,7 +166,7 @@
     .card .subtitle {
       font-size: 0.82rem;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .card .price {
@@ -280,113 +290,23 @@
 <body>
 
   <header>
-    <div class="logo-pill">
-      <img src="/icon.png" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
-      <span style="display:none;">🌿 VITA</span>
-    </div>
+    <img class="logo" src="/images/logo.png" alt="Logo Vita" width="96" height="96">
     <h1>Vita Infusions & Marinades</h1>
     <p>Vertueuse & Magique • 100% produit naturel</p>
   </header>
 
-  <div class="tabs">
-    <button class="tab-btn active" id="tab-infusions" onclick="switchTab('infusions')">
-      ☕ Infusions
+  <div class="tabs" role="tablist" aria-label="Catégories de produits">
+    <button class="tab-btn active" id="tab-infusions" role="tab" aria-selected="true" aria-controls="grid-infusions" onclick="switchTab('infusions')">
+      Infusions
     </button>
-    <button class="tab-btn" id="tab-marinades" onclick="switchTab('marinades')">
-      🍗 Marinades
+    <button class="tab-btn" id="tab-marinades" role="tab" aria-selected="false" aria-controls="grid-marinades" onclick="switchTab('marinades')">
+      Marinades
     </button>
   </div>
 
   <main class="container">
-    <!-- Section Infusions -->
-    <div class="grid" id="grid-infusions">
-      <div class="card">
-        <div>
-          <div class="product-icon">🫚</div>
-          <h3>Infusion Gingembre</h3>
-          <p class="subtitle">Paquet de 10 infusettes</p>
-          <p class="price">1 500 FCFA</p>
-        </div>
-        <div class="qty-controls">
-          <button class="qty-btn" onclick="updateQty('gingembre', -1)">−</button>
-          <span class="qty-value" id="qty-gingembre">0</span>
-          <button class="qty-btn" onclick="updateQty('gingembre', 1)">+</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <div class="product-icon">🌺</div>
-          <h3>Infusion Bissap</h3>
-          <p class="subtitle">Paquet de 10 infusettes</p>
-          <p class="price">1 500 FCFA</p>
-        </div>
-        <div class="qty-controls">
-          <button class="qty-btn" onclick="updateQty('bissap', -1)">−</button>
-          <span class="qty-value" id="qty-bissap">0</span>
-          <button class="qty-btn" onclick="updateQty('bissap', 1)">+</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <div class="product-icon">🍃</div>
-          <h3>Infusion Kinkeliba</h3>
-          <p class="subtitle">Paquet de 10 infusettes</p>
-          <p class="price">1 500 FCFA</p>
-        </div>
-        <div class="qty-controls">
-          <button class="qty-btn" onclick="updateQty('kinkeliba', -1)">−</button>
-          <span class="qty-value" id="qty-kinkeliba">0</span>
-          <button class="qty-btn" onclick="updateQty('kinkeliba', 1)">+</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <div class="product-icon">🫘</div>
-          <h3>Infusion Tamarin</h3>
-          <p class="subtitle">Paquet de 10 infusettes</p>
-          <p class="price">1 500 FCFA</p>
-        </div>
-        <div class="qty-controls">
-          <button class="qty-btn" onclick="updateQty('tamarin', -1)">−</button>
-          <span class="qty-value" id="qty-tamarin">0</span>
-          <button class="qty-btn" onclick="updateQty('tamarin', 1)">+</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section Marinades -->
-    <div class="grid hidden" id="grid-marinades">
-      <div class="card">
-        <div>
-          <div class="product-icon">🌿</div>
-          <h3>Marinade verte fraîche</h3>
-          <p class="subtitle">Pot de 500 ml</p>
-          <p class="price">3 000 FCFA</p>
-        </div>
-        <div class="qty-controls">
-          <button class="qty-btn" onclick="updateQty('marinade_verte', -1)">−</button>
-          <span class="qty-value" id="qty-marinade_verte">0</span>
-          <button class="qty-btn" onclick="updateQty('marinade_verte', 1)">+</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <div class="product-icon">🌶️</div>
-          <h3>Mélange d'épices sec</h3>
-          <p class="subtitle">Pot de 500 ml</p>
-          <p class="price">2 500 FCFA</p>
-        </div>
-        <div class="qty-controls">
-          <button class="qty-btn" onclick="updateQty('epices_sec', -1)">−</button>
-          <span class="qty-value" id="qty-epices_sec">0</span>
-          <button class="qty-btn" onclick="updateQty('epices_sec', 1)">+</button>
-        </div>
-      </div>
-    </div>
+    <div class="grid" id="grid-infusions" role="tabpanel" aria-labelledby="tab-infusions"></div>
+    <div class="grid hidden" id="grid-marinades" role="tabpanel" aria-labelledby="tab-marinades"></div>
 
     <div class="info-footer">
       <p>Livraison possible à Ouagadougou, renseignez-vous au moment de la commande.</p>
@@ -394,7 +314,125 @@
     </div>
   </main>
 
-  <!-- Barre du panier fixe -->
   <div class="bottom-bar">
-    <div class="cart-summary">
-      
+    <div class="cart-summary" aria-live="polite">
+      <div class="cart-label" id="cart-count">Panier vide</div>
+      <div class="cart-total" id="cart-total">0 FCFA</div>
+    </div>
+    <div class="action-buttons">
+      <a class="btn-call" href="tel:+22674219393">Appeler</a>
+      <button class="btn-whatsapp" type="button" onclick="orderWhatsApp()">WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    // Produits : pour changer une photo, déposez le fichier dans images/produits/
+    // avec le nom indiqué dans "img" (formats acceptés : .jpg, .jpeg, .png, .webp).
+    var P = [
+      { id: "gingembre",      cat: "infusions", name: "Infusion Gingembre",     sub: "Paquet de 10 infusettes", price: 1500, img: "gingembre" },
+      { id: "bissap",         cat: "infusions", name: "Infusion Bissap",        sub: "Paquet de 10 infusettes", price: 1500, img: "bissap" },
+      { id: "kinkeliba",      cat: "infusions", name: "Infusion Kinkeliba",     sub: "Paquet de 10 infusettes", price: 1500, img: "kinkeliba" },
+      { id: "tamarin",        cat: "infusions", name: "Infusion Tamarin",       sub: "Paquet de 10 infusettes", price: 1500, img: "tamarin" },
+      { id: "marinade_verte", cat: "marinades", name: "Marinade verte fraîche", sub: "Pot de 500 ml",           price: 3000, img: "marinade-verte" },
+      { id: "epices_sec",     cat: "marinades", name: "Mélange d'épices sec",   sub: "Pot de 500 ml",           price: 2500, img: "epices-sec" }
+    ];
+    var WA = "22678958395";
+    var IMG_FORMATS = ["jpg", "jpeg", "png", "webp"];
+    var cart = {};
+
+    function formatPrice(n) {
+      return n.toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + " FCFA";
+    }
+
+    function loadProductImage(container, product) {
+      var img = new Image();
+      var attempt = 0;
+      img.alt = product.name + " – " + product.sub;
+      img.decoding = "async";
+      img.onload = function () {
+        container.innerHTML = "";
+        container.appendChild(img);
+      };
+      img.onerror = function () {
+        attempt++;
+        if (attempt < IMG_FORMATS.length) {
+          img.src = "/images/produits/" + product.img + "." + IMG_FORMATS[attempt];
+        }
+      };
+      img.src = "/images/produits/" + product.img + "." + IMG_FORMATS[0];
+    }
+
+    function renderProducts() {
+      P.forEach(function (p) {
+        cart[p.id] = 0;
+        var card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML =
+          '<div>' +
+            '<div class="product-visual"><img class="fallback" src="/images/logo.png" alt="" aria-hidden="true"></div>' +
+            '<h3>' + p.name + '</h3>' +
+            '<p class="subtitle">' + p.sub + '</p>' +
+            '<p class="price">' + formatPrice(p.price) + '</p>' +
+          '</div>' +
+          '<div class="qty-controls">' +
+            '<button class="qty-btn" type="button" aria-label="Retirer un ' + p.name + '" onclick="updateQty(\'' + p.id + '\', -1)">−</button>' +
+            '<span class="qty-value" id="qty-' + p.id + '" aria-label="Quantité">0</span>' +
+            '<button class="qty-btn" type="button" aria-label="Ajouter un ' + p.name + '" onclick="updateQty(\'' + p.id + '\', 1)">+</button>' +
+          '</div>';
+        document.getElementById("grid-" + p.cat).appendChild(card);
+        loadProductImage(card.querySelector(".product-visual"), p);
+      });
+    }
+
+    function switchTab(tab) {
+      ["infusions", "marinades"].forEach(function (t) {
+        var active = t === tab;
+        document.getElementById("grid-" + t).classList.toggle("hidden", !active);
+        var btn = document.getElementById("tab-" + t);
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = Math.max(0, Math.min(99, (cart[id] || 0) + delta));
+      document.getElementById("qty-" + id).textContent = cart[id];
+      updateCart();
+    }
+
+    function updateCart() {
+      var count = 0, total = 0;
+      P.forEach(function (p) {
+        count += cart[p.id];
+        total += cart[p.id] * p.price;
+      });
+      document.getElementById("cart-count").textContent =
+        count === 0 ? "Panier vide" : count + (count > 1 ? " articles" : " article");
+      document.getElementById("cart-total").textContent = formatPrice(total);
+    }
+
+    function orderWhatsApp() {
+      var lines = [], total = 0;
+      P.forEach(function (p) {
+        if (cart[p.id] > 0) {
+          lines.push("- " + cart[p.id] + " x " + p.name + " (" + formatPrice(p.price * cart[p.id]) + ")");
+          total += p.price * cart[p.id];
+        }
+      });
+      var msg = lines.length === 0
+        ? "Bonjour Vita, je souhaite avoir des informations sur vos produits."
+        : "Bonjour Vita, je souhaite commander :\n" + lines.join("\n") + "\n\nTotal : " + formatPrice(total);
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    renderProducts();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js");
+      });
+    }
+  </script>
+
+</body>
+</html>

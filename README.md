@@ -31,6 +31,23 @@ Application de commande pour **Vita Infusions & Marinades** : catalogue, panier 
 | `privacy.html` | Politique de confidentialité |
 | `README.md` | Ce fichier |
 
+## Logo et photos des produits
+
+- Logo du site : `images/logo.png` — icône de l'application : `icon.png` (512 × 512).
+- Photos des produits : déposer les fichiers dans `images/produits/` avec ces noms
+  (formats `.jpg`, `.jpeg`, `.png` ou `.webp`, idéalement carrés) :
+
+| Produit | Nom du fichier |
+|---|---|
+| Infusion Gingembre | `gingembre.jpg` |
+| Infusion Bissap | `bissap.jpg` |
+| Infusion Kinkeliba | `kinkeliba.jpg` |
+| Infusion Tamarin | `tamarin.jpg` |
+| Marinade verte fraîche | `marinade-verte.jpg` |
+| Mélange d'épices sec | `epices-sec.jpg` |
+
+Tant qu'une photo est absente, une icône s'affiche à sa place.
+
 ## Modifier les produits, prix et numéros
 
 Ouvrir `index.html` et modifier la section `var P=[ ... ]` (produits et prix) et la ligne `var WA="22678958395";` (numéro WhatsApp, sans le +). Le numéro d'appel se trouve dans la ligne `href="tel:+22674219393"`.
